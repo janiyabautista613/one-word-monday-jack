@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/u-jackxyz72-one-word-for-monday-b652034d.svg)](https://make.fun/bounty/u-jackxyz72-one-word-for-monday-b652034d)
+[![rank](https://make.fun/badge/u-jackxyz72-one-word-for-monday-b652034d/janiyabautista613/one-word-monday-jack/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-word-for-monday-b652034d)
+[![reward](https://make.fun/badge/u-jackxyz72-one-word-for-monday-b652034d/janiyabautista613/one-word-monday-jack/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-word-for-monday-b652034d)
+
 # One Word for Monday
 
 A make.fun bounty entry: one word to replace Monday.
