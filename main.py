@@ -20,6 +20,12 @@ The program validates the word against the competition gate itself (UTF-8,
 writes it atomically so a partial write can never leave a bad artifact.
 Output is exactly the four bytes "Dawn" — no trailing newline, no padding —
 which also keeps the entry as small as possible for the size tie-break.
+
+Where the output goes: the grader names its output folder with
+MAKEFUN_OUTPUT_DIR, so that variable wins; OUTPUT_DIR is kept as a fallback
+for local runs, and /output is the last resort. Reading only OUTPUT_DIR
+wrote the file to the wrong folder on the grader, so the precedence is
+MAKEFUN_OUTPUT_DIR, then OUTPUT_DIR, then /output.
 """
 
 import os
@@ -45,7 +51,12 @@ def validate(word: str) -> bytes:
 
 def main() -> None:
     data = validate(WORD)
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    # The grader sets MAKEFUN_OUTPUT_DIR; OUTPUT_DIR is the local fallback.
+    out_dir = (
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR")
+        or "/output"
+    )
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     # Atomic write: a reader never sees a half-written file.
